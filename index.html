@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <!-- スマホで正しくスケールさせるための設定 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ポートフォリオ | Aki</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       ナビゲーション
+       position: sticky で画面上部に固定する
+  =========================================== -->
+  <header class="header">
+    <div class="container header__inner">
+      <p class="header__logo">My Portfolio</p>
+      <nav>
+        <ul class="header__nav">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#works">Works</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       ヒーローセクション
+       最初に目に入る大きなキャッチコピーエリア
+  =========================================== -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <p class="hero__label">バックエンド / インフラエンジニア志望</p>
+      <h1 class="hero__title">Aki</h1>
+      <p class="hero__text">
+        PHP・Laravel・AWSを使ったWebアプリ開発と<br>
+        Terraformによるインフラ構築が得意です。
+      </p>
+      <a href="#works" class="btn">作品を見る</a>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       Aboutセクション
+       自己紹介・経歴・AWS資格をアピール
+  =========================================== -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="section__title">About</h2>
+      <div class="about__inner">
+        <div class="about__text">
+          <p>
+            前職では求人サイト運営会社の事務として、
+            採用業務に携わってきました。
+            その経験を活かし、在宅ワーク特化型の求人サイトを
+            自ら開発・公開しました。
+          </p>
+          <p>
+            独学でHTML/CSS/JavaScript/PHPを習得し、
+            現在はLaravel・AWSによるWebアプリ開発に取り組んでいます。
+            AWS認定資格（CLF・SAA）を取得済みです。
+          </p>
+        </div>
+        <div class="about__badges">
+          <div class="badge">AWS CLF<br>取得済み</div>
+          <div class="badge">AWS SAA<br>取得済み</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       Skillsセクション
+       習得済み・学習中の技術を視覚的に見せる
+  =========================================== -->
+  <section id="skills" class="section section--gray">
+    <div class="container">
+      <h2 class="section__title">Skills</h2>
+      <div class="skills__grid">
+
+        <!-- 技術カテゴリごとにカードを作成 -->
+        <div class="skill-card">
+          <h3 class="skill-card__title">Backend</h3>
+          <ul>
+            <li>PHP</li>
+            <li>Laravel</li>
+            <li>MySQL</li>
+          </ul>
+        </div>
+
+        <div class="skill-card">
+          <h3 class="skill-card__title">Frontend</h3>
+          <ul>
+            <li>HTML / CSS</li>
+            <li>JavaScript</li>
+            <li>WordPress</li>
+          </ul>
+        </div>
+
+        <div class="skill-card">
+          <h3 class="skill-card__title">Infrastructure</h3>
+          <ul>
+            <li>AWS（EC2・RDS・S3・ALB）</li>
+            <li>Terraform</li>
+            <li>GitHub Actions</li>
+          </ul>
+        </div>
+
+        <div class="skill-card">
+          <h3 class="skill-card__title">Tools</h3>
+          <ul>
+            <li>Git / GitHub</li>
+            <li>VS Code</li>
+            <li>draw.io</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       Worksセクション
+       作品カードを並べる
+       作品が完成したらここにリンクを追加する
+  =========================================== -->
+  <section id="works" class="section">
+    <div class="container">
+      <h2 class="section__title">Works</h2>
+      <div class="works__grid">
+
+        <!-- 作品カード1：求人サイト -->
+        <div class="work-card">
+          <div class="work-card__img work-card__img--jobs">
+            <span>求人サイト</span>
+          </div>
+          <div class="work-card__body">
+            <h3 class="work-card__title">在宅ワーク求人サイト</h3>
+            <p class="work-card__text">
+              前職の事務経験を活かし、在宅ワーク特化型の求人サイトを開発。
+              Laravel + MySQL + AWS（EC2・RDS・S3）+ Terraformで構築。
+            </p>
+            <div class="work-card__tags">
+              <span class="tag">Laravel</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">AWS</span>
+              <span class="tag">Terraform</span>
+            </div>
+            <!-- 作品完成後にhrefにGitHubリポジトリのURLを入れる -->
+            <a href="#" class="btn btn--small">GitHub →</a>
+          </div>
+        </div>
+
+        <!-- 作品カード2：レシピアプリ -->
+        <div class="work-card">
+          <div class="work-card__img work-card__img--recipe">
+            <span>レシピアプリ</span>
+          </div>
+          <div class="work-card__body">
+            <h3 class="work-card__title">お菓子レシピ管理アプリ</h3>
+            <p class="work-card__text">
+              趣味のお菓子作りのレシピを管理するWebアプリ。
+              ユーザー認証・画像アップロード・カテゴリ検索を実装。
+            </p>
+            <div class="work-card__tags">
+              <span class="tag">Laravel</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">AWS S3</span>
+            </div>
+            <!-- 作品完成後にhrefにGitHubリポジトリのURLを入れる -->
+            <a href="#" class="btn btn--small">GitHub →</a>
+          </div>
+        </div>
+
+        <!-- 作品カード3：GAS業務自動化ツール -->
+        <div class="work-card">
+          <div class="work-card__img work-card__img--gas">
+            <span>業務自動化ツール</span>
+          </div>
+          <div class="work-card__body">
+            <h3 class="work-card__title">Gmail自動転記ツール（GAS）</h3>
+            <p class="work-card__text">
+              前職の競合調査業務で、メルマガの手動転記作業を自動化。
+              週2.5時間の作業を削減し、月10時間の工数削減を実現。
+            </p>
+            <div class="work-card__tags">
+              <span class="tag">Google Apps Script</span>
+              <span class="tag">Gmail API</span>
+              <span class="tag">Spreadsheet</span>
+            </div>
+            <a href="https://github.com/aki419/gas-gmail-to-sheets" class="btn btn--small" target="_blank">GitHub →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       Contactセクション
+       連絡先・GitHubリンク
+  =========================================== -->
+  <section id="contact" class="section section--gray">
+    <div class="container contact__inner">
+      <h2 class="section__title">Contact</h2>
+      <p class="contact__text">
+        お仕事のご依頼・採用に関するお問い合わせはこちらから。
+      </p>
+      <div class="contact__links">
+        <!-- GitHubのURLは自分のアカウントURLに変更する -->
+        <a href="https://github.com/aki419" class="btn" target="_blank">
+          GitHub
+        </a>
+        <!-- メールアドレスは自分のものに変更する -->
+        <a href="mailto:あなたのメールアドレス" class="btn btn--outline">
+          メールを送る
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2026 Aki</p>
+  </footer>
+
+</body>
+</html>

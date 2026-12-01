@@ -1,0 +1,403 @@
+/* ==========================================
+   リセット・ベース設定
+   ブラウザごとのデフォルトスタイルの差を消す
+========================================== */
+*, *::before, *::after {
+  box-sizing: border-box; /* paddingをwidth/heightに含める */
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth; /* アンカーリンクをなめらかにスクロール */
+}
+
+body {
+  font-family: 'Hiragino Sans', 'Meiryo', sans-serif;
+  color: #333;
+  line-height: 1.8;
+  background-color: #fff;
+}
+
+ul {
+  list-style: none; /* ulのデフォルトの黒丸を消す */
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%; /* 画像が親要素をはみ出さないようにする */
+  display: block;
+}
+
+/* ==========================================
+   共通レイアウト
+   containerは最大幅を決めて中央寄せする
+========================================== */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;    /* 左右autoで中央寄せ */
+  padding: 0 24px;   /* スマホで左右に余白を確保 */
+}
+
+/* セクション共通の上下余白 */
+.section {
+  padding: 80px 0;
+}
+
+/* 背景グレーのセクション */
+.section--gray {
+  background-color: #f5f5f5;
+}
+
+/* セクション見出し */
+.section__title {
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 48px;
+  position: relative;
+}
+
+/* 見出しの下に短い青い線を表示する */
+.section__title::after {
+  content: '';        /* 疑似要素はcontentが必須 */
+  display: block;
+  width: 48px;
+  height: 3px;
+  background-color: #3b82f6;
+  margin: 12px auto 0;
+}
+
+/* ==========================================
+   ボタン
+   .btn が基本スタイル
+   .btn--outline がアウトラインバリエーション
+   .btn--small が小さいバリエーション
+========================================== */
+.btn {
+  display: inline-block;
+  padding: 12px 32px;
+  background-color: #3b82f6;
+  color: #fff;
+  border-radius: 4px;
+  font-weight: bold;
+  transition: background-color 0.2s; /* ホバー時の色変化をなめらかに */
+}
+
+.btn:hover {
+  background-color: #2563eb;
+}
+
+.btn--outline {
+  background-color: transparent;
+  border: 2px solid #3b82f6;
+  color: #3b82f6;
+}
+
+.btn--outline:hover {
+  background-color: #3b82f6;
+  color: #fff;
+}
+
+.btn--small {
+  padding: 8px 20px;
+  font-size: 0.875rem;
+}
+
+/* ==========================================
+   ヘッダー
+   sticky で画面上部に張り付く
+========================================== */
+.header {
+  position: sticky; /* スクロールしても上部に固定 */
+  top: 0;
+  background-color: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  z-index: 100; /* 他の要素より手前に表示 */
+}
+
+/* flexboxでロゴとナビを左右に振り分ける */
+.header__inner {
+  display: flex;
+  justify-content: space-between; /* ロゴ左・ナビ右 */
+  align-items: center;             /* 縦方向を中央揃え */
+  height: 64px;
+}
+
+.header__logo {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #3b82f6;
+}
+
+/* ナビのリンクを横並びにする */
+.header__nav {
+  display: flex;
+  gap: 32px;
+}
+
+.header__nav a {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.header__nav a:hover {
+  color: #3b82f6;
+}
+
+/* ==========================================
+   ヒーローセクション
+   画面いっぱいに広がる最初のエリア
+========================================== */
+.hero {
+  background: linear-gradient(135deg, #1e3a5f 0%, #3b82f6 100%);
+  color: #fff;
+  padding: 120px 0;
+  text-align: center;
+}
+
+.hero__label {
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  opacity: 0.85;
+  margin-bottom: 16px;
+}
+
+.hero__title {
+  font-size: 3rem;
+  font-weight: bold;
+  margin-bottom: 24px;
+}
+
+.hero__text {
+  font-size: 1.1rem;
+  line-height: 2;
+  opacity: 0.9;
+  margin-bottom: 40px;
+}
+
+/* ==========================================
+   Aboutセクション
+   テキストとバッジを横並びにする
+========================================== */
+.about__inner {
+  display: flex;
+  gap: 48px;
+  align-items: flex-start; /* 縦方向を上揃え */
+}
+
+.about__text {
+  flex: 1; /* 残りの横幅をすべて使う */
+}
+
+.about__text p {
+  margin-bottom: 16px;
+}
+
+.about__badges {
+  display: flex;
+  flex-direction: column; /* バッジを縦に並べる */
+  gap: 16px;
+  flex-shrink: 0; /* 幅が縮まないようにする */
+}
+
+.badge {
+  background-color: #1e3a5f;
+  color: #fff;
+  text-align: center;
+  padding: 16px 24px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   Skillsセクション
+   カードを横並びで折り返しあり
+========================================== */
+.skills__grid {
+  display: flex;
+  flex-wrap: wrap; /* 画面幅に応じて折り返す */
+  gap: 24px;
+}
+
+.skill-card {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  flex: 1 1 calc(25% - 24px); /* 4列になるよう基本幅を設定 */
+  min-width: 180px;
+}
+
+.skill-card__title {
+  font-size: 1rem;
+  font-weight: bold;
+  color: #3b82f6;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.skill-card li {
+  font-size: 0.9rem;
+  color: #555;
+  padding: 4px 0;
+}
+
+/* ==========================================
+   Worksセクション
+   作品カードを2列で並べる
+========================================== */
+.works__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+
+.work-card {
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden; /* 角丸からはみ出た部分を隠す */
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  flex: 1 1 calc(50% - 32px); /* 2列レイアウト */
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 作品カードのカラーサムネイル */
+.work-card__img {
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+.work-card__img--jobs {
+  background: linear-gradient(135deg, #1e3a5f, #3b82f6);
+}
+
+.work-card__img--recipe {
+  background: linear-gradient(135deg, #7c3aed, #c084fc);
+}
+
+.work-card__img--gas {
+  background: linear-gradient(135deg, #059669, #34d399);
+}
+
+.work-card__body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.work-card__title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.work-card__text {
+  font-size: 0.9rem;
+  color: #666;
+  line-height: 1.8;
+  margin-bottom: 16px;
+  flex: 1; /* テキスト量が違ってもボタンを下に揃える */
+}
+
+/* タグ（使用技術）を横並びにする */
+.work-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tag {
+  background-color: #eff6ff;
+  color: #3b82f6;
+  font-size: 0.75rem;
+  padding: 4px 12px;
+  border-radius: 100px; /* ピル型の角丸 */
+  font-weight: bold;
+}
+
+/* ==========================================
+   Contactセクション
+========================================== */
+.contact__inner {
+  text-align: center;
+}
+
+.contact__text {
+  margin-bottom: 32px;
+  color: #555;
+}
+
+.contact__links {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* ==========================================
+   フッター
+========================================== */
+.footer {
+  background-color: #1e3a5f;
+  color: #fff;
+  text-align: center;
+  padding: 24px;
+  font-size: 0.875rem;
+}
+
+/* ==========================================
+   レスポンシブ対応
+   768px以下（スマホ・タブレット）
+========================================== */
+@media (max-width: 768px) {
+
+  .hero__title {
+    font-size: 2rem;
+  }
+
+  /* Aboutのテキストとバッジを縦並びに変える */
+  .about__inner {
+    flex-direction: column;
+  }
+
+  .about__badges {
+    flex-direction: row;
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* スマホではナビを非表示 */
+  .header__nav {
+    display: none;
+  }
+
+  /* スキルカードを2列に */
+  .skill-card {
+    flex: 1 1 calc(50% - 24px);
+  }
+
+  /* 作品カードを1列に */
+  .work-card {
+    flex: 1 1 100%;
+  }
+
+  .section {
+    padding: 48px 0;
+  }
+}
